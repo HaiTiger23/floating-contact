@@ -1,0 +1,353 @@
+/* FLOCO Frontend Styles */
+.floco-wrapper {
+    position: fixed;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Positions */
+.floco-pos-bottom-right {
+    bottom: 30px;
+    right: 30px;
+}
+
+.floco-pos-bottom-left {
+    bottom: 30px;
+    left: 30px;
+    align-items: flex-start;
+}
+
+.floco-pos-top-right {
+    top: 30px;
+    right: 30px;
+    flex-direction: column-reverse;
+}
+
+.floco-pos-top-left {
+    top: 30px;
+    left: 30px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+}
+
+/* Main Button */
+.floco-btn {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    font-size: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.floco-btn:hover {
+    transform: scale(1.05);
+}
+
+.floco-btn i {
+    pointer-events: none;
+}
+
+/* List Items */
+.floco-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    /* Hidden by default */
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Display Modes */
+.floco-mode-click.open .floco-list,
+.floco-mode-hover:hover .floco-list,
+.floco-mode-always .floco-list {
+    display: flex;
+}
+
+/* Items */
+.floco-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    justify-content: space-between;
+    color: inherit;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.floco-mode-click.open .floco-item,
+.floco-mode-hover:hover .floco-item,
+.floco-mode-always .floco-item {
+    opacity: 1;
+}
+
+/* Icons & Labels */
+.floco-item-icon {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.floco-item-label {
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    color: #333;
+}
+
+/* Visibility Options */
+.floco-hide-labels .floco-item-label {
+    display: none !important;
+}
+
+.floco-hide-icons .floco-item-icon {
+    display: none !important;
+}
+
+/* =========================================
+   DIRECTION: Horizontal
+   ========================================= */
+.floco-dir-horizontal {
+    flex-direction: row-reverse;
+    /* Button on right, items expand left */
+    align-items: center;
+}
+
+.floco-dir-horizontal .floco-list {
+    flex-direction: row;
+    padding-right: 10px;
+}
+
+/* Horizontal - Bottom Left / Top Left */
+.floco-pos-bottom-left.floco-dir-horizontal,
+.floco-pos-top-left.floco-dir-horizontal {
+    flex-direction: row;
+    /* Button on left, items expand right */
+}
+
+.floco-pos-bottom-left.floco-dir-horizontal .floco-list,
+.floco-pos-top-left.floco-dir-horizontal .floco-list {
+    padding-left: 10px;
+    padding-right: 0;
+}
+
+/* =========================================
+   TEMPLATE: Default (Individual Bubbles)
+   ========================================= */
+.floco-tpl-default .floco-item {
+    /* Default styling applies */
+}
+
+/* Alignment for Default Vertical */
+.floco-tpl-default.floco-dir-vertical.floco-pos-bottom-right .floco-item,
+.floco-tpl-default.floco-dir-vertical.floco-pos-top-right .floco-item {
+    padding-right: 10px;
+}
+
+.floco-tpl-default.floco-dir-vertical.floco-pos-bottom-left .floco-item,
+.floco-tpl-default.floco-dir-vertical.floco-pos-top-left .floco-item {
+    flex-direction: row-reverse;
+    padding-left: 10px;
+}
+
+/* =========================================
+   TEMPLATE: Card (Unified Background)
+   ========================================= */
+.floco-tpl-card .floco-list {
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    gap: 5px;
+}
+
+.floco-tpl-card .floco-item {
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    width: 100%;
+    /* Full width in card */
+}
+
+.floco-tpl-card .floco-item:hover {
+    background: #f5f5f5;
+}
+
+.floco-tpl-card .floco-item-icon {
+    width: 30px;
+    height: 30px;
+    box-shadow: none;
+    /* Remove individual shadows */
+    font-size: 0.9em;
+}
+
+.floco-tpl-card .floco-item-label {
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+    font-weight: 500;
+}
+
+/* Card - Vertical Alignment */
+.floco-tpl-card.floco-dir-vertical.floco-pos-bottom-right .floco-list,
+.floco-tpl-card.floco-dir-vertical.floco-pos-top-right .floco-list {
+    margin-bottom: 10px;
+    /* Space between card and button */
+}
+
+.floco-tpl-card.floco-dir-vertical.floco-pos-top-right .floco-list,
+.floco-tpl-card.floco-dir-vertical.floco-pos-top-left .floco-list {
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+
+/* Card - Horizontal Alignment */
+.floco-tpl-card.floco-dir-horizontal .floco-list {
+    margin-right: 10px;
+}
+
+.floco-tpl-card.floco-dir-horizontal.floco-pos-bottom-left .floco-list,
+.floco-tpl-card.floco-dir-horizontal.floco-pos-top-left .floco-list {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+/* =========================================
+   TEMPLATE: Sidebar (Edge)
+   ========================================= */
+.floco-tpl-sidebar {
+    gap: 0;
+}
+
+/* Stick to edge */
+.floco-tpl-sidebar.floco-pos-bottom-right {
+    right: 0;
+    border-radius: 10px 0 0 10px;
+}
+
+.floco-tpl-sidebar.floco-pos-bottom-left {
+    left: 0;
+    border-radius: 0 10px 10px 0;
+    align-items: flex-start;
+}
+
+.floco-tpl-sidebar.floco-pos-top-right {
+    right: 0;
+}
+
+.floco-tpl-sidebar.floco-pos-top-left {
+    left: 0;
+}
+
+.floco-tpl-sidebar .floco-btn {
+    border-radius: 0;
+    /* Square/Rectangular */
+    width: 50px;
+    height: 50px;
+}
+
+.floco-tpl-sidebar .floco-list {
+    gap: 0;
+}
+
+.floco-tpl-sidebar .floco-item {
+    background: #fff;
+    /* Items have background */
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    width: 50px;
+    height: 50px;
+    justify-content: center;
+    position: relative;
+    opacity: 1;
+    /* Always visible if list is open */
+}
+
+.floco-tpl-sidebar .floco-item-icon {
+    background: transparent;
+    box-shadow: none;
+    color: #333;
+    /* Dark icon on white bg */
+    border-radius: 0;
+}
+
+/* Sidebar Labels (Tooltip style) */
+.floco-tpl-sidebar .floco-item-label {
+    position: absolute;
+    right: 50px;
+    /* Slide out to left */
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    border-radius: 0;
+    background: #333;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    width: max-content;
+    padding: 0 15px;
+}
+
+.floco-tpl-sidebar .floco-item:hover .floco-item-label {
+    opacity: 1;
+}
+
+/* Sidebar Left Position */
+.floco-tpl-sidebar.floco-pos-bottom-left .floco-item-label,
+.floco-tpl-sidebar.floco-pos-top-left .floco-item-label {
+    right: auto;
+    left: 50px;
+    /* Slide out to right */
+}
+
+/* RTL Support */
+body.rtl .floco-pos-bottom-right {
+    left: 30px;
+    right: auto;
+    align-items: flex-start;
+}
+
+body.rtl .floco-pos-bottom-left {
+    right: 30px;
+    left: auto;
+    align-items: flex-end;
+}
+
+/* Add more RTL specific overrides as needed for complex templates */
+
+/* Animations */
+.floco-anim-fade .floco-item {
+    animation: flocoFadeIn 0.3s forwards;
+}
+
+@keyframes flocoFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

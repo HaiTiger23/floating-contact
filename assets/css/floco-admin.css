@@ -1,0 +1,247 @@
+/* Admin Styles for FLOCO */
+.floco-admin-wrapper {
+    max-width: 1200px;
+    margin-top: 20px;
+    padding-bottom: 100px;
+    /* Space for preview */
+}
+
+/* Cards */
+.floco-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.floco-card h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.2em;
+}
+
+/* Form Tables inside Cards */
+.floco-card .form-table {
+    margin-top: 0;
+}
+
+.floco-card .form-table th {
+    padding-left: 0;
+    width: 200px;
+}
+
+/* Contact Items List */
+.floco-items-list {
+    margin-bottom: 20px;
+}
+
+.floco-item {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.floco-item.ui-sortable-helper {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.floco-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: move;
+    background: #f1f1f1;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.floco-item-body {
+    padding: 15px;
+    display: none;
+    /* Collapsed by default */
+    background: #fff;
+}
+
+.floco-item.expanded .floco-item-body {
+    display: block;
+}
+
+.floco-item-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.floco-item-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.floco-item-row .floco-col {
+    flex: 1;
+}
+
+/* Icon Picker */
+.floco-icon-picker-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #f9f9f9;
+}
+
+.floco-icon-preview {
+    font-size: 20px;
+    width: 30px;
+    text-align: center;
+}
+
+.floco-icon-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.floco-icon-modal.open {
+    display: flex;
+}
+
+.floco-icon-modal-content {
+    background: #fff;
+    width: 600px;
+    max-width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.floco-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.floco-icon-option {
+    border: 1px solid #eee;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 4px;
+}
+
+.floco-icon-option:hover {
+    background: #f0f0f1;
+    border-color: #0073aa;
+}
+
+/* Live Preview Bubble */
+.floco-preview-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.floco-preview-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #0073aa;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+}
+
+.floco-preview-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.floco-preview-wrapper.open .floco-preview-list {
+    display: flex;
+}
+
+/* Preview Items - Matching Frontend Structure */
+.floco-preview-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    padding-right: 10px;
+    /* Alignment fix for right position */
+}
+
+/* Left Position Layout in Preview */
+.floco-pos-bottom-left .floco-preview-item,
+.floco-pos-top-left .floco-preview-item {
+    flex-direction: row-reverse;
+    padding-right: 0;
+    padding-left: 10px;
+    /* Alignment fix for left position */
+}
+
+.floco-preview-item-icon {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.floco-preview-item-label {
+    background: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    white-space: nowrap;
+    color: #333;
+}
+
+/* Simple Template in Preview */
+.floco-tpl-simple .floco-preview-item-label {
+    display: none;
+}
+
+.floco-tpl-simple .floco-preview-item:hover .floco-preview-item-label {
+    display: block;
+}
